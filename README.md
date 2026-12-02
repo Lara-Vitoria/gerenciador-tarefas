@@ -46,7 +46,7 @@ A validação dos dados é realizada com Zod no backend, garantindo que as opera
 Clone o repositório:
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/Lara-Vitoria/gerenciador-tarefas.git
 ```
 
 Acesse a pasta do projeto:
