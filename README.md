@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gerenciador de Tarefas
 
-## Getting Started
+Aplicação web para gerenciamento de tarefas, desenvolvida como desafio técnico utilizando Next.js, TypeScript e tRPC.
 
-First, run the development server:
+## Tecnologias utilizadas
+
+- **Next.js 15** — framework React com App Router e renderização no servidor.
+- **React 19** — construção da interface.
+- **TypeScript** — tipagem estática.
+- **tRPC** — comunicação tipada entre frontend e backend.
+- **TanStack Query** — gerenciamento de consultas e mutations.
+- **Zod** — validação dos dados.
+
+## Funcionalidades
+
+- Listagem de tarefas com paginação e carregamento infinito (infinite scroll).
+- Cadastro de novas tarefas.
+- Edição de tarefas existentes.
+- Exclusão de tarefas.
+- Visualização dos detalhes de uma tarefa.
+- Validação dos campos do formulário.
+- Feedback visual para operações realizadas.
+- Tratamento de erros e estados de carregamento.
+
+## Arquitetura
+
+O projeto utiliza o App Router do Next.js.
+
+A listagem inicial das tarefas é obtida no servidor, utilizando um caller do tRPC (`src/trpc/server.ts`). As operações de cadastro, edição e exclusão são realizadas por mutations do tRPC no client.
+
+Os tipos de domínio são inferidos diretamente do router tRPC com `inferRouterOutputs`, garantindo que frontend e backend compartilhem a mesma tipagem sem duplicação manual.
+
+Os dados são armazenados em memória, por meio de um array compartilhado no servidor. Portanto, não há integração com banco de dados e os dados são perdidos quando o processo do servidor é reiniciado.
+
+A validação dos dados é realizada com Zod no backend, garantindo que as operações recebam informações válidas.
+
+## Como executar o projeto
+
+### Pré-requisitos
+
+- Node.js
+- npm
+
+### Instalação
+
+Clone o repositório:
+
+```bash
+git clone <url-do-repositorio>
+```
+
+Acesse a pasta do projeto:
+
+```bash
+cd gerenciador-tarefas
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+### Execução em desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse `http://localhost:3000/tarefas`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build de produção
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Estrutura principal
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── api/
+│   │   └── trpc/
+│   │       └── [trpc]/
+│   │           └── route.ts
+│   ├── tarefas/
+│   │   ├── [id]/
+│   │   │   └── page.tsx
+│   │   ├── nova/
+│   │   │   └── page.tsx
+│   │   ├── error.tsx
+│   │   ├── loading.tsx
+│   │   ├── TaskForm.tsx
+│   │   ├── TaskList.tsx
+│   │   └── page.tsx
+│   ├── globals.css
+│   └── layout.tsx
+├── server/
+│   └── db/
+│       └── tasks.ts
+└── trpc/
+    ├── routers/
+    │   ├── _app.ts
+    │   └── task.ts
+    ├── client.tsx
+    ├── init.ts
+    ├── server.ts
+    └── types.ts
+```
